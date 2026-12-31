@@ -1,0 +1,72 @@
+/* Trimroom UI theme. Uses the palette variables defined in the page. */
+:root{--radius:10px;--shadow:0 1px 2px rgb(33 37 41/.12),0 6px 18px rgb(33 37 41/.10);--ease:160ms cubic-bezier(.2,.7,.3,1)}
+body{line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+h1{letter-spacing:-.02em}
+#msg{font-weight:400;font-size:12px;color:var(--mute);max-width:90ch}
+
+button,select,.btn{border-radius:8px;transition:background-color var(--ease),border-color var(--ease),box-shadow var(--ease),transform var(--ease),filter var(--ease)}
+button:not(.c):not(:disabled):hover,select:hover,.btn:hover{border-color:var(--mute);box-shadow:var(--shadow);transform:translateY(-1px)}
+button:not(.c):not(:disabled):active,.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.pri:hover{filter:brightness(1.12)}
+:focus-visible{outline:2px solid var(--head);outline-offset:2px}
+
+.pane,.box,section{border-radius:var(--radius);box-shadow:var(--shadow)}
+.pane{overflow:hidden;transition:box-shadow var(--ease)}
+.tt{font-size:12px;letter-spacing:.03em;background:color-mix(in srgb,var(--line) 30%,var(--panel));padding:7px 10px}
+.tt button,.tt select{border-color:transparent;background:transparent}
+.sp{border-radius:4px;transition:background-color var(--ease)}
+.sp:hover{background:var(--mute)}
+canvas#cv{border-radius:8px;box-shadow:var(--shadow)}
+.bar{justify-content:center}
+
+/* Timeline: colour and shadow only, so dragging stays instant */
+.row{border-radius:6px;background:color-mix(in srgb,var(--line) 22%,transparent)}
+.c{border-radius:7px;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:filter var(--ease),box-shadow var(--ease)}
+.c:hover{filter:brightness(1.1)}
+#ph{box-shadow:0 0 6px var(--head)}
+#ph::before{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top-color:var(--head)}
+
+label{font-size:12px}
+label b{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#time{font-variant-numeric:tabular-nums;font-weight:600;min-width:12ch;text-align:center}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:18px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--acc);border:2px solid var(--panel);box-shadow:0 1px 4px rgb(0 0 0/.35);transition:transform var(--ease)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+textarea,select{border-radius:8px}
+
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#menu{box-shadow:var(--shadow);border-radius:var(--radius);animation:pop var(--ease)}
+.wheel{box-shadow:var(--shadow),inset 0 0 0 2px var(--line)}
+#grade:not([hidden]),#empty{animation:pop 220ms ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(pointer:coarse){button,select,.btn{min-height:36px}.tt button,.tt select{min-height:28px}}
+
+/* Sharp corners everywhere. Colour wheels and their pickers stay round. */
+:root{--radius:0px}
+*:not(.wheel):not(.wheel i),*::before,*::after{border-radius:0!important}
+input[type=range]::-webkit-slider-runnable-track{border-radius:0}
+input[type=range]::-webkit-slider-thumb{border-radius:0}
+input[type=range]::-moz-range-track{border-radius:0}
+input[type=range]::-moz-range-thumb{border-radius:0}
+*::-webkit-scrollbar-thumb{border-radius:0}
+
+/* Trimroom dark palette */
+.pane,.box,section{background:#222222}
+.tt,.row{background-color:#2b2b2b}
+button,select,.btn,input[type=text],input[type=search],textarea{background-color:#303030;color:#eeeeee}
+.pri,.btn.pri,button.on,[aria-pressed=true],.tabs [aria-pressed=true]{background-color:#545454;color:#f6f6f6;border-color:#dcdcdc}
+.c,.row.v .c,.c.t,.c.a,.row .c.fxb{background-color:#545454;color:#f6f6f6;border-color:#9d9d9d;text-shadow:0 1px 2px #000}
+.c.t{background-color:#545454}.c.a{background-color:#434343}.row .c.fxb{background-color:#686868}
+.c.sel{border-color:var(--head)}
+.row.v .c.adj{background-image:repeating-linear-gradient(45deg,#303030 0 8px,#3f3f3f 8px 16px);color:#f6f6f6}
+.c canvas{filter:invert(.85)}
+input[type=range]::-webkit-slider-runnable-track{background:#3f3f3f}
+input[type=range]::-webkit-slider-thumb{background:#dcdcdc}
+.tabs{flex-wrap:wrap}.body .tabs button{flex:1 0 33%;min-width:0;border-bottom:1px solid var(--line)}
+#lib .tabs{flex-wrap:wrap}#lib .tabs button{flex:1 0 33%;min-width:0;border-bottom:1px solid var(--line)}
